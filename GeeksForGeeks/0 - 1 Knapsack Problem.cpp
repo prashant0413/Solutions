@@ -70,3 +70,27 @@ public:
         return dp[W];
     }
 };
+
+// APPROACH 4: DP TABULATION WITH SPACE OPTIMIZATION (ONLY SINGLE ARRAY)
+// TC: O(N.W)
+// SC: O(W)
+class Solution {
+public:
+    int knapsack(int W, vector<int> &val, vector<int> &wt) {
+        int n = val.size();
+        vector<int> dp(W + 1, 0);
+        
+        for (int i = wt[0]; i <= W; i++) dp[i] = val[0];
+        
+        for (int i = 1; i < n; i++) {
+            for (int k = W; k >= 0; k--) {
+                int take = 0;
+                if (wt[i] <= k) take = val[i] + dp[k - wt[i]];
+                int notTake = dp[k];
+                dp[k] = max(take, notTake);
+            }
+        }
+        
+        return dp[W];
+    }
+};
