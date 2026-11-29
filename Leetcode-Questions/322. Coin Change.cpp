@@ -24,3 +24,29 @@ public:
         return ans == 1e9 ? -1 : ans;
     }
 };
+
+// APPROACH 2: DP TABULATION
+// TC: O(N.AMOUNT)
+// SC: O(N.AMOUNT)
+class Solution {
+public:
+    int coinChange(vector<int>& coins, int amount) {
+        int n = coins.size();
+        vector<vector<int>> dp(n, vector<int>(amount + 1, 1e9));
+
+        dp[0][0] = 0;
+        for (int i = coins[0]; i <= amount; i += coins[0]) dp[0][i] = i / coins[0];
+
+        for (int i = 1; i < n; i++) {
+            for (int k = 0; k <= amount; k++) {
+                int notTake = dp[i - 1][k];
+                int take = 1e9;
+                if (coins[i] <= k) take = 1 + dp[i][k - coins[i]];
+                dp[i][k] = min(notTake, take);
+            }
+        }
+
+        int ans = dp[n - 1][amount];
+        return ans >= 1e9 ? -1 : ans;
+    }
+};
