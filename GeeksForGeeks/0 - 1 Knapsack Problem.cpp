@@ -20,3 +20,27 @@ public:
         return solve(0, val, wt, n, W, dp);
     }
 };
+
+// APPROACH 2: DP TABULATION
+// TC: O(N.W)
+// SC: O(N.W)
+class Solution {
+public:
+    int knapsack(int W, vector<int> &val, vector<int> &wt) {
+        int n = val.size();
+        vector<vector<int>> dp(n, vector<int>(W + 1, 0));
+        
+        for (int i = wt[0]; i <= W; i++) dp[0][i] = val[0];
+        
+        for (int i = 1; i < n; i++) {
+            for (int k = 0; k <= W; k++) {
+                int take = 0;
+                if (wt[i] <= k) take = val[i] + dp[i - 1][k - wt[i]];
+                int notTake = dp[i - 1][k];
+                dp[i][k] = max(take, notTake);
+            }
+        }
+        
+        return dp[n - 1][W];
+    }
+};
