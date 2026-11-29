@@ -39,7 +39,6 @@ class Solution {
             return cnt;
         }
 
-        if (target)
         if (dp[i].count(target)) return dp[i][target];
 
         int cnt = 0;
