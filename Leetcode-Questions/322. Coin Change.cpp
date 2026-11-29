@@ -53,7 +53,7 @@ public:
 
 // APPROACH 3: DP TABULATION WITH SPACE OPTIMIZATION
 // TC: O(N.AMOUNT)
-// SC: O(N.AMOUNT)
+// SC: O(AMOUNT)
 class Solution {
 public:
     int coinChange(vector<int>& coins, int amount) {
