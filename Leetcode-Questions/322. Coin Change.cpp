@@ -1,6 +1,6 @@
 // APPROACH 1: RECURSION WITH MEMOIZATION
 // TC: O(AMOUNT.N)
-// SC: O(N) + O(AMOUNT.N)
+// SC: O(AMOUNT) + O(AMOUNT.N)
 class Solution {
     int solve(int i, vector<int> &coins, int amount, vector<vector<int>> &dp) {
         if (i == 0) {
