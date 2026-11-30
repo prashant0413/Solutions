@@ -47,3 +47,29 @@ public:
         return dp[n - 1][amount];
     }
 };
+
+// APPROACH 3: DP TABULATION WITH SPACE OPTIMIZATION
+// TC: O(N.AMOUNT)
+// SC: O(AMOUNT)
+class Solution {
+public:
+    int change(int amount, vector<int>& coins) {
+        int n = coins.size();
+        vector<int> dp(amount + 1, 0);
+
+        for (int i = 0; i <= amount; i += coins[0]) dp[i] = 1;
+
+        for (int i = 1; i < n; i++) {
+            vector<int> temp(amount + 1, 0);
+            for (int k = 0; k <= amount; k++) {
+                long long cnt = 0;
+                cnt += dp[k];
+                if (coins[i] <= k) cnt += temp[k - coins[i]];
+                temp[k] = cnt;
+            }
+            dp = temp;
+        }
+
+        return dp[amount];
+    }
+};
