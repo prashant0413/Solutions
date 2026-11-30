@@ -51,3 +51,31 @@ public:
         return dp[n - 1][capacity];
     }
 };
+
+// APPROACH 3 DP TABULATION WITH SPACE OPTIMIZATION
+// TC: O(N.CAPACITY)
+// SC: O(CAPACITY)
+class Solution {
+public:
+    int knapSack(vector<int>& val, vector<int>& wt, int capacity) {
+        int n = wt.size();
+        vector<int> dp(capacity + 1, 0);
+        
+        for (int i = wt[0]; i <= capacity; i++) {
+            dp[i] = i / wt[0] * val[0];
+        }
+        
+        for (int i = 1; i < n; i++) {
+            vector<int> temp(capacity + 1, 0);
+            for (int k = 0; k <= capacity; k++) {
+                int notPick = dp[k];
+                int pick = -1e9;
+                if (wt[i] <= k) pick = val[i] + temp[k - wt[i]];
+                temp[k] = max(pick, notPick);
+            }
+            dp = temp;
+        }
+        
+        return dp[capacity];
+    }
+};
