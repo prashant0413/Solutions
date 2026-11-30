@@ -25,3 +25,29 @@ public:
         return solve(n - 1, val, wt, capacity, dp);
     }
 };
+
+// APPROACH 2: DP TABULATION
+// TC: O(N.CAPACITY)
+// SC: O(N.CAPACITY)
+class Solution {
+public:
+    int knapSack(vector<int>& val, vector<int>& wt, int capacity) {
+        int n = wt.size();
+        vector<vector<int>> dp(n, vector<int>(capacity + 1, 0));
+        
+        for (int i = wt[0]; i <= capacity; i++) {
+            dp[0][i] = i / wt[0] * val[0];
+        }
+        
+        for (int i = 1; i < n; i++) {
+            for (int k = 0; k <= capacity; k++) {
+                int notPick = dp[i - 1][k];
+                int pick = -1e9;
+                if (wt[i] <= k) pick = val[i] + dp[i][k - wt[i]];
+                dp[i][k] = max(pick, notPick);
+            }
+        }
+        
+        return dp[n - 1][capacity];
+    }
+};
