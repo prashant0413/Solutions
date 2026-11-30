@@ -23,3 +23,31 @@ class Solution {
         return solve(n - 1, price, n, dp);
     }
 };
+
+// APPROACH 2: DP TABULATION
+// TC: O(N^2)
+// SC: O(N^2)
+class Solution {
+  public:
+    int cutRod(vector<int> &price) {
+        int n = price.size();
+        vector<vector<int>> dp(n, vector<int>(n + 1, 0));
+        
+        for (int i = 1; i <= n; i++) {
+            dp[0][i] = price[0] * i;
+        }
+        
+        for (int i = 1; i < n; i++) {
+            for (int N = 0; N <= n; N++) {
+                int notPick = dp[i - 1][N];
+                int pick = -1e9;
+                int length = i + 1;
+                if (length <= N) pick = price[i] + dp[i][N - length];
+                
+                dp[i][N] = max(notPick, pick);
+            }
+        }
+        
+        return dp[n - 1][n];
+    }
+};
