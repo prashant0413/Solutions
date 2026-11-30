@@ -1,0 +1,25 @@
+// APPROACH 1: RECURSION WITH MEMOIZATION
+// TC: O(N^N)
+// SC: O(N) + O(N^2)
+class Solution {
+    int solve(int i, vector<int> &price, int N, vector<vector<int>> &dp) {
+        if (i == 0) {
+            return N * price[i];
+        }
+        
+        if (dp[i][N] != -1) return dp[i][N];
+        
+        int notPick = solve(i - 1, price, N, dp);
+        int pick = -1e9;
+        int length = i + 1;
+        if (length <= N) pick = price[i] + solve(i, price, N - length, dp);
+        
+        return dp[i][N] = max(notPick, pick);
+    }
+  public:
+    int cutRod(vector<int> &price) {
+        int n = price.size();
+        vector<vector<int>> dp(n, vector<int>(n + 1, -1));
+        return solve(n - 1, price, n, dp);
+    }
+};
