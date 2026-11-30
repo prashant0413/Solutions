@@ -51,3 +51,33 @@ class Solution {
         return dp[n - 1][n];
     }
 };
+
+// APPROACH 3: DP TABULATION WITH SPACE OPTIMIZATION
+// TC: O(N^2)
+// SC: O(N)
+class Solution {
+  public:
+    int cutRod(vector<int> &price) {
+        int n = price.size();
+        vector<int> dp(n + 1, 0);
+        
+        for (int i = 1; i <= n; i++) {
+            dp[i] = price[0] * i;
+        }
+        
+        for (int i = 1; i < n; i++) {
+            vector<int> temp(n + 1, 0);
+            for (int N = 0; N <= n; N++) {
+                int notPick = dp[N];
+                int pick = -1e9;
+                int length = i + 1;
+                if (length <= N) pick = price[i] + temp[N - length];
+                
+                temp[N] = max(notPick, pick);
+            }
+            dp = temp;
+        }
+        
+        return dp[n];
+    }
+};
