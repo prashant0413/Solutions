@@ -69,3 +69,26 @@ public:
         return dp[-1 + 1];
     }
 };
+
+// APPROACH 4: TABULATION OTHER METHOD
+// TC: O(N^2)
+// SC: O(N)
+class Solution {
+public:
+    int lengthOfLIS(vector<int>& nums) {
+        int n = nums.size();
+        vector<int> dp(n, 1);
+
+        int maxi = 1;
+        for (int i = 1; i < n; i++) {
+            for (int prev = 0; prev < i; prev++) {
+                if (nums[prev] < nums[i]) {
+                    dp[i] = max(dp[i], 1 + dp[prev]);
+                }
+            }
+            maxi = max(dp[i], maxi);
+        }
+
+        return maxi;
+    }
+};
