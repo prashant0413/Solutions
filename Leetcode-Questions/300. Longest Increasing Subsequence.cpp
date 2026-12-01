@@ -45,3 +45,27 @@ public:
         return dp[0][-1 + 1];
     }
 };
+
+// APPROACH 3: DP TABULATION WITH SPACE OPTIMIZATION
+// TC: O(N^2)
+// SC: O(N)
+class Solution {
+public:
+    int lengthOfLIS(vector<int>& nums) {
+        int n = nums.size();
+
+        vector<int> dp(n + 1, 0);
+        for (int i = n - 1; i >= 0; i--) {
+            vector<int> temp(n + 1, 0);
+            for (int last = i - 1; last >= -1; last--) {
+                int notPick = dp[last + 1];
+                int pick = 0;
+                if (last == -1 || nums[i] > nums[last]) pick = 1 + dp[i + 1];
+                temp[last + 1] = max(pick, notPick);
+            }
+            dp = temp;
+        } 
+
+        return dp[-1 + 1];
+    }
+};
