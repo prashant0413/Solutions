@@ -23,3 +23,25 @@ public:
         return solve(n - 1, nums, -1, dp);
     }
 };
+
+// APPROACH 2: DP TABULATION
+// TC: O(N^2)
+// SC: O(N^2)
+class Solution {
+public:
+    int lengthOfLIS(vector<int>& nums) {
+        int n = nums.size();
+
+        vector<vector<int>> dp(n + 1, vector<int>(n + 1, 0));
+        for (int i = n - 1; i >= 0; i--) {
+            for (int last = i - 1; last >= -1; last--) {
+                int notPick = dp[i + 1][last + 1];
+                int pick = 0;
+                if (last == -1 || nums[i] > nums[last]) pick = 1 + dp[i + 1][i + 1];
+                dp[i][last + 1] = max(pick, notPick);
+            }
+        } 
+
+        return dp[0][-1 + 1];
+    }
+};
