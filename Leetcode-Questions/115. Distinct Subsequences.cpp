@@ -75,3 +75,28 @@ public:
         return dp[m];
     }
 };
+
+// APPROACH 4: DP TABULATION WITH SPACE OPTIMIZATION USING ONLY ONE ARRAY
+// TC: O(N.M)
+// SC: O(M)
+class Solution {
+    int mod = 1e9;
+public:
+    int numDistinct(string s, string t) {
+        int n = s.size();
+        int m = t.size();
+        vector<int> dp(m + 1, 0);
+        dp[0] = 1;
+
+        for (int i = 1; i <= n; i++) {
+            for (int j = m; j >= 1; j--) {
+                int cnt = 0;
+                if (s[i - 1] == t[j - 1]) cnt = cnt % mod + dp[j - 1] % mod;
+                cnt = cnt % mod + dp[j] % mod;
+                dp[j] = cnt % mod;
+            }
+        }
+
+        return dp[m];
+    }
+};
