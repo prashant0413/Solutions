@@ -47,3 +47,31 @@ public:
         return dp[n][m];
     }
 };
+
+// APPROACH 3: DP TABULATION WITH SPACE OPTIMIZATION
+// TC: O(N.M)
+// SC: O(M)
+class Solution {
+    int mod = 1e9;
+public:
+    int numDistinct(string s, string t) {
+        int n = s.size();
+        int m = t.size();
+        vector<int> dp(m + 1, 0);
+        dp[0] = 1;
+
+        for (int i = 1; i <= n; i++) {
+            vector<int> temp(m + 1, 0);
+            temp[0] = 1;
+            for (int j = 1; j <= m; j++) {
+                int cnt = 0;
+                if (s[i - 1] == t[j - 1]) cnt = cnt % mod + dp[j - 1] % mod;
+                cnt = cnt % mod + dp[j] % mod;
+                temp[j] = cnt % mod;
+            }
+            dp = temp;
+        }
+
+        return dp[m];
+    }
+};
