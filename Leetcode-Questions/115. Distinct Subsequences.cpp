@@ -1,6 +1,6 @@
 // APPROACH 1: RECURSION WITH MEMOIZATION
 // TC: O(N.M)
-// SC: O(N.M) + o(N + M)
+// SC: O(N.M) + O(N + M)
 class Solution {
     int solve(int i, int j, string &s, string &t, vector<vector<int>> &dp) {
         if (j < 0) return 1;
