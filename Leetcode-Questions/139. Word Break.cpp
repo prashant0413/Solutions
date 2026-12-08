@@ -1,6 +1,6 @@
 // APPROACH 1: RECURSION WITH MEMOIZATION
-// TC: O(N^2)
-// SC: O(N) + O(N)
+// TC: O(N.M)
+// SC: O(N) + O(M)
 class Solution {
     bool solve(int i, string &s, unordered_set<string> &mpp, vector<int> &dp) {
         if (i < 0) return true;
