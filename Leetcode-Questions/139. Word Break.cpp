@@ -55,3 +55,30 @@ public:
         return solve(n - 1, s, dictionary, dp);
     }
 };
+
+// APPROACH 3: DP TABULATION
+// TC: O(N.M)
+// SC: O(N)
+class Solution {
+public:
+    bool wordBreak(string &s, vector<string> &dictionary) {
+        int n = s.length();
+        vector<bool> dp(n + 1, false);
+        dp[0] = true;
+        
+        for (int i = 1; i <= n; i++) {
+            for (auto word: dictionary) {
+                int len = word.length();
+                int idx = i - len;
+                if (idx < 0) continue;
+                string str = s.substr(idx, len);
+                if (str == word) {
+                    if (dp[idx]) dp[i] = true;
+                }
+            }
+            
+        }
+        
+        return dp[n];
+    }
+};
