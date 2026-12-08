@@ -26,3 +26,32 @@ class Solution {
         return solve(n - 1, s, mpp, dp);
     }
 };
+
+// APPROACH 2: RECURSION WITH MEMOIZATION WITHOUT USING SET
+// TC: O(N.M)
+// SC: O(N) + O(M)
+class Solution {
+    bool solve(int i, string &s, vector<string> &dict, vector<int> &dp) {
+        if (i < 0) return true;
+        
+        if (dp[i] != -1) return dp[i];
+        
+        for (auto word: dict) {
+            int len = word.length();
+            int idx = i - len + 1;
+            if (idx < 0) continue;
+            string str = s.substr(idx, len);
+            if (str == word) {
+                if (solve(idx - 1, s, dict, dp)) return dp[i] = true;
+            }
+        }
+        
+        return dp[i] = false;
+    }
+public:
+    bool wordBreak(string &s, vector<string> &dictionary) {
+        int n = s.length();
+        vector<int> dp(n, -1);
+        return solve(n - 1, s, dictionary, dp);
+    }
+};
