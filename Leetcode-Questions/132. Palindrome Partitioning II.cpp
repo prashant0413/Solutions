@@ -2,11 +2,9 @@
 // TC: O(N^2)
 // SC: O(N) + O(N)
 class Solution {
-    bool isPalindrome(string &temp) {
-        int l = 0;
-        int r = temp.length() - 1;
+    bool isPalindrome(int l, int r, string &s) {
         while (l < r) {
-            if (temp[l] != temp[r]) return false;
+            if (s[l] != s[r]) return false;
             l++; r--;
         }
 
@@ -15,16 +13,13 @@ class Solution {
 
     int solve(int i, string &s, int n, vector<int> &dp) {
         if (i >= n) return 0;
-        string str = s.substr(i);
-        if (isPalindrome(str)) return 0;
+        if (isPalindrome(i, n - 1, s)) return 0;
 
         if (dp[i] != -1) return dp[i];
 
-        string temp = "";
         int minCost = INT_MAX;
         for (int idx = i; idx < n; idx++) {
-            temp += s[idx];
-            if (isPalindrome(temp)) {
+            if (isPalindrome(i, idx, s)) {
                 int cost = 1 + solve(idx + 1, s, n, dp);
                 minCost = min(cost, minCost);
             }
