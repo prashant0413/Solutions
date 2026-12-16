@@ -13,7 +13,6 @@ class Solution {
 
     int solve(int i, string &s, int n, vector<int> &dp) {
         if (i >= n) return 0;
-        if (isPalindrome(i, n - 1, s)) return 0;
 
         if (dp[i] != -1) return dp[i];
 
@@ -31,6 +30,6 @@ public:
     int minCut(string s) {
         int n = s.length();
         vector<int> dp(n, -1);
-        return solve(0, s, n, dp);
+        return solve(0, s, n, dp) - 1;
     }
 };
