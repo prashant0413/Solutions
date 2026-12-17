@@ -1,6 +1,6 @@
 // APPROACH 1: RECURSION WITH MEMOIZATION
-// TC: O(N^2)
-// SC: O(N^2) + O(N)
+// TC: O(C^3)
+// SC: O(C^2) + O(C)
 class Solution {
     int solve(int i, int j, vector<int> &cuts, vector<vector<int>> &dp) {
         if (i > j) return 0;
@@ -27,8 +27,8 @@ public:
 };
 
 // APPROACH 2: DP TABULATION
-// TC: O(N^2)
-// SC: O(N^2)
+// TC: O(C^3)
+// SC: O(C^2)
 class Solution {
 public:
     int minCost(int n, vector<int>& cuts) {
