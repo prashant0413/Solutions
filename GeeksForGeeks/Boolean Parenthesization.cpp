@@ -41,3 +41,50 @@ public:
         return solve(0, n - 1, s, true, dp);
     }
 };
+
+// APPROACH 2: DP TABULATION
+// TC: O(N^3)
+// SC: O(N^2)
+class Solution {
+    int mod = 1e9 + 7;
+public:
+    int countWays(string &s) {
+        int n = s.length();
+        vector<vector<vector<int>>> dp(n + 1, vector<vector<int>>(n + 1, vector<int>(2, 0)));
+        
+        for (int i = 0; i < n; i++) {
+            dp[i][i][0] = s[i] == 'F';
+            dp[i][i][1] = s[i] == 'T';
+        }
+        
+        for (int len = 3; len <= n; len += 2) {
+            for (int i = 0; i + len <= n; i++) {
+                int j = i + len - 1;
+                
+                long long trueWays = 0;
+                long long falseWays = 0;
+                for (int idx = i + 1; idx <= j - 1; idx += 2) {
+                    long long leftTrue = dp[i][idx - 1][1] % mod;
+                    long long leftFalse = dp[i][idx - 1][0] % mod;
+                    long long rightTrue = dp[idx + 1][j][1] % mod;
+                    long long rightFalse = dp[idx + 1][j][0] % mod;
+                    
+                    if (s[idx] == '&') {
+                        trueWays += (leftTrue * rightTrue) % mod;
+                        falseWays += (leftTrue * rightFalse) % mod + (leftFalse * rightTrue) % mod + (leftFalse * rightFalse) % mod;
+                    } else if (s[idx] == '|') {
+                        trueWays += (leftTrue * rightFalse) % mod + (leftFalse * rightTrue) % mod + (leftTrue * rightTrue) % mod;
+                        falseWays += (leftFalse * rightFalse) % mod;
+                    } else {
+                        trueWays += (leftTrue * rightFalse) % mod + (leftFalse * rightTrue) % mod;
+                        falseWays += (leftFalse * rightFalse) % mod + (leftTrue * rightTrue) % mod;
+                    }
+                }
+                dp[i][j][0] = falseWays % mod;
+                dp[i][j][1] = trueWays % mod;
+            }
+        } 
+        
+        return dp[0][n - 1][1];
+    }
+};
