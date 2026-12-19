@@ -8,17 +8,13 @@ public:
 
         string word = "";
         for (auto it: words) {
-            if (word.length() > s.length()) return false;
-            if (word.length() == s.length()) break;
             word += it;
+            if (word.length() > s.length()) return false;
+            if (word.length() == s.length()) {
+                return word == s;
+            }
         }
 
-        if (word.length() < s.length() || word.length() > s.length()) return false;
-
-        for (int i = 0; i < s.length(); i++) {
-            if (s[i] != word[i]) return false;
-        }
-
-        return true;
+        return false;
     }
 };
